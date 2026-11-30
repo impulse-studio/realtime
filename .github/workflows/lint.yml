@@ -31,3 +31,6 @@ jobs:
 
       - name: Build
         run: pnpm -r --filter="!demo" build
+
+      - name: Demo tests
+        run: pnpm --filter demo test

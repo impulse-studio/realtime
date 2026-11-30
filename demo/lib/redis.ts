@@ -2,22 +2,35 @@ import Redis from 'ioredis';
 
 declare global {
   var __redis: Redis | undefined;
+  var __redisReader: Redis | undefined;
 }
 
-export function getRedis(): Redis {
+export const LIKES_KEY = 'demo:likes';
+
+function createClient(): Redis {
   if (!process.env.REDIS_URL) {
     throw new Error('REDIS_URL environment variable is required');
   }
 
-  if (globalThis.__redis) {
-    return globalThis.__redis;
-  }
+  return new Redis(process.env.REDIS_URL, {
+    connectTimeout: 2000,
+    maxRetriesPerRequest: 1,
+  });
+}
 
-  const redis = new Redis(process.env.REDIS_URL);
-  
-  if (process.env.NODE_ENV === 'development') {
-    globalThis.__redis = redis;
-  }
+export function getRedis(): Redis {
+  globalThis.__redis ??= createClient();
+  return globalThis.__redis;
+}
 
-  return redis;
+export function getReadRedis(): Redis {
+  globalThis.__redisReader ??= createClient();
+  return globalThis.__redisReader;
+}
+
+export function releaseReadRedis(client: Pick<Redis, 'disconnect'>): void {
+  client.disconnect();
+  if (globalThis.__redisReader === client) {
+    globalThis.__redisReader = undefined;
+  }
 }

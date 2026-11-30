@@ -1,13 +1,13 @@
 'use server'
 
-import { getRedis } from '../lib/redis'
+import { getRedis, LIKES_KEY } from '../lib/redis'
 import { getServerRealtime } from '../lib/realtime/server'
 
 export async function incrementLikesAction(): Promise<void> {
   try {
     const redis = getRedis()
 
-    const newCount = await redis.incr('demo:likes')
+    const newCount = await redis.incr(LIKES_KEY)
 
     const realtime = getServerRealtime()
     await realtime.push('demo:likes:updated', { count: newCount })
