@@ -32,7 +32,7 @@ export const codeExampleToJsx = (code: string) => {
 };
 
 export const typeSafeCodeExample = `#C586C0export #569CD6interface #4EC9B0RealtimeTypes #D4D4D4{
-  #CE9178'demo:likes:updated'#D4D4D4: { #9CDCFEcount#D4D4D4: #4EC9B0number #D4D4D4}
+  #CE9178'project:progress'#D4D4D4: { #9CDCFEpercent#D4D4D4: #4EC9B0number #D4D4D4}
 }
 `;
 

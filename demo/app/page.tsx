@@ -21,8 +21,6 @@ import { Terminal } from "lucide-react";
 import Accordion from "@/components/accordion";
 import { RiDiscordFill, RiGithubFill } from "@remixicon/react";
 import Link from "next/link";
-import LikeWrapper from "@/components/like-wrapper";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
   title: "Type-safe live updates in minutes | Impulse Realtime",
@@ -66,7 +64,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
+export default function HomePage() {
   return (
     <main className="border-x border-gray-700 min-h-screen mx-auto w-[90vw] max-w-4xl pt-[10vh]">
       <hr className="absolute left-0 right-0 border-gray-700" />
@@ -78,8 +76,6 @@ export default async function HomePage() {
         <p className="text-lg text-gray-500 px-4">
           Zero-config SSE. Shared types. Simple client & server helpers.
         </p>
-
-        <LikeWrapper />
       </header>
 
       <hr className="absolute left-0 right-0 border-gray-700" />
